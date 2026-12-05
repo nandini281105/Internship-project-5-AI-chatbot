@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+  --bg: #f3efe6;
+  --bg-2: #e7e1d4;
+  --panel: rgba(255, 252, 247, 0.9);
+  --text: #1c1915;
+  --muted: #6f675d;
+  --line: #ddd4c6;
+  --accent: #2d6a4f;
+  --accent-ink: #f4fff8;
+  --accent-soft: #e5f2ea;
+  --user: #234337;
+  --user-ink: #f3fff7;
+  --danger: #9c3d32;
+  --shadow: 0 20px 50px rgba(48, 38, 22, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121614;
+  --bg-2: #1b211e;
+  --panel: rgba(24, 29, 26, 0.92);
+  --text: #e7eee8;
+  --muted: #a3aea6;
+  --line: #313a34;
+  --accent: #c6e38a;
+  --accent-ink: #16210d;
+  --accent-soft: #243024;
+  --user: #d7f0b4;
+  --user-ink: #17210e;
+  --danger: #ffb4a8;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 50%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+  color: var(--text);
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; }
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #1c1915;
+  color: #c6e38a;
+  flex: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { border-color: var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  border-radius: 14px;
+  padding: 12px 14px;
+  outline: none;
+}
+
+.field:focus { border-color: var(--accent); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip-on {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.rich p { margin: 0 0 0.7em; white-space: pre-wrap; }
+.rich p:last-child { margin-bottom: 0; }
+.rich strong { font-weight: 650; }
+.rich code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+.rich pre {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: #161d19;
+  color: #e7f5ea;
+  margin: 0 0 0.7em;
+}
+.rich pre code { background: transparent; color: inherit; padding: 0; }
+
+.stars { display: flex; gap: 2px; }
+.stars button {
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--muted) 55%, transparent);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 1px;
+}
+.stars button.on { color: #d29a45; }
+
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--muted);
+  animation: bounce 1s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
